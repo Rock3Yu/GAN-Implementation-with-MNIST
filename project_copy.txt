@@ -1,0 +1,29 @@
+项目名
+From-Scratch LSTM and GAN on Palindrome & MNIST
+
+一句话版本
+这个项目展示了我用 PyTorch 从底层实现核心深度学习模块的能力：我手写了不依赖 `torch.nn.LSTM` 的 LSTM 单元完成序列建模任务，并从零搭建并训练了一个用于 MNIST 生成的全连接 GAN，同时保留了训练过程、采样结果、潜空间插值和实验报告。
+
+项目简介
+这是一个以模型实现和实验验证为核心的深度学习项目，包含两个部分。第一部分是手动实现 LSTM 的门控结构、状态更新和序列预测流程，并在 palindrome 数据集上完成训练与效果分析；第二部分是基于 PyTorch 搭建 Generator / Discriminator、组织对抗训练流程，并在 MNIST 上完成图像生成与 latent interpolation 实验。项目不仅覆盖模型搭建，也体现了我对损失函数、优化目标、训练稳定性和实验可视化的理解。
+
+适合网站展示的版本
+这个项目集中体现了我在深度学习方向的三类能力。第一类是模型理解与复现能力，我没有直接调用高层封装，而是手动实现了 LSTM 的输入门、遗忘门、输出门、cell state 和 hidden state 更新逻辑，并将其用于序列预测任务。第二类是训练与实验能力，我完成了数据处理、训练循环、损失计算、梯度裁剪、模型保存和结果可视化，并分析了不同序列长度下 LSTM 的表现差异。第三类是生成模型实践能力，我从零搭建并训练了一个用于 MNIST 的全连接 GAN，输出阶段性生成样本，并进一步做了潜空间插值，验证生成器在连续 latent space 中的表示能力。
+
+项目亮点
+- 手写 LSTM 前向传播逻辑，而不是直接使用 `torch.nn.LSTM`
+- 在 palindrome sequence task 上验证循环神经网络的长期依赖建模能力
+- 独立搭建 MNIST GAN，包括 Generator、Discriminator 与交替优化流程
+- 使用 BatchNorm、LeakyReLU、BCE loss、Adam / RMSprop 等常见训练组件
+- 产出训练样本、插值结果、checkpoint 和完整实验报告，具备可展示性
+
+可强调的能力标签
+- Deep Learning Fundamentals
+- PyTorch Model Implementation
+- Sequence Modeling
+- Generative Models
+- Training Loop Design
+- Experiment Analysis and Visualization
+
+克制版包装表述
+这是一个课程背景下完成的深度学习实现项目，但我把重点放在“理解模型机制并亲手复现”而不是只跑通框架 API。项目规模不大，不过比较完整地覆盖了从模型定义、训练过程到实验分析的闭环，能够较真实地反映我在深度学习基础实现和实验落地上的能力。
